@@ -8,6 +8,10 @@ const tests = [
   'integration/install-profile-script.test.js',
   'integration/profile-install.test.js',
   'lib/engine-isolation.test.js',
+  'lib/profile-resolution.test.js',
+  'lib/structure-artifacts.test.js',
+  'lib/utils.test.js',
+  'lib/validation.test.js',
   'scripts/setup-profile.test.js',
   'schemas/manifests-schema.test.js',
 ];

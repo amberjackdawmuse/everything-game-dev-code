@@ -56,6 +56,7 @@ export class Storage {
       this.cache.inventory = Object.assign(clone(DEFAULT_SAVE.inventory), parsed.inventory || {});
       return this.cache;
     } catch (e) {
+      console.warn('Failed to load save data:', e);
       this.cache = clone(DEFAULT_SAVE);
       return this.cache;
     }
@@ -65,7 +66,7 @@ export class Storage {
     if (!this.available || !this.cache) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.cache));
-    } catch (e) { /* swallow */ }
+    } catch (e) { console.warn('Failed to persist save data:', e); }
   }
 
   reset() {

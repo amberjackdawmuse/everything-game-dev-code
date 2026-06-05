@@ -12,6 +12,7 @@ class SaveManager {
       const data = localStorage.getItem('losrenacidos_' + key);
       return data ? JSON.parse(data) : null;
     } catch (e) {
+      console.warn(`Failed to load save key '${key}':`, e);
       return null;
     }
   }

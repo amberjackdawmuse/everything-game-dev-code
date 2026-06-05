@@ -15,7 +15,7 @@ function load() {
             return JSON.parse(raw);
         }
     } catch (e) {
-        // corrupted data, reset
+        console.warn('Failed to load save data (corrupted?):', e);
     }
     return structuredClone(DEFAULT_DATA);
 }
@@ -24,7 +24,7 @@ function save(data) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch (e) {
-        // storage full or unavailable
+        console.warn('Failed to persist save data:', e);
     }
 }
 

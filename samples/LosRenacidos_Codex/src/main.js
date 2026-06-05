@@ -489,7 +489,8 @@
           muted: false,
           ...JSON.parse(localStorage.getItem(SAVE_KEY) || "{}")
         };
-      } catch (_) {
+      } catch (e) {
+        console.warn('Failed to load save data:', e);
         return { fragments: 0, bestDepth: 0, volume: 0.55, muted: false };
       }
     }
@@ -507,7 +508,11 @@
     writeSave() {
       this.save.volume = this.audio.volume;
       this.save.muted = this.audio.muted;
-      localStorage.setItem(SAVE_KEY, JSON.stringify(this.save));
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(this.save));
+      } catch (e) {
+        console.warn('Failed to persist save data:', e);
+      }
     }
 
     mastery() {

@@ -18,6 +18,7 @@ export class Audio {
       this.master.connect(this.ctx.destination);
       this.unlocked = true;
     } catch (e) {
+      console.warn('Web Audio initialization failed:', e);
       this.unlocked = false;
     }
   }

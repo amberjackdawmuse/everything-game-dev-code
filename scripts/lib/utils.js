@@ -11,11 +11,12 @@ function safeJsonParse(value, fallback = {}) {
 }
 
 function readStdin() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     let data = "";
     process.stdin.setEncoding("utf8");
     process.stdin.on("data", (chunk) => (data += chunk));
     process.stdin.on("end", () => resolve(data.trim()));
+    process.stdin.on("error", (error) => reject(error));
     process.stdin.resume();
   });
 }

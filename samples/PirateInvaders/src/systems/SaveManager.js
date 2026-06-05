@@ -14,7 +14,8 @@ const SaveManager = {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...DEFAULT_DATA };
       return JSON.parse(raw);
-    } catch {
+    } catch (error) {
+      console.warn('Failed to load save data:', error);
       return { ...DEFAULT_DATA };
     }
   },
@@ -22,8 +23,8 @@ const SaveManager = {
   save(data) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch {
-      // localStorage unavailable — silently ignore
+    } catch (error) {
+      console.warn('Failed to persist save data:', error);
     }
   },
 

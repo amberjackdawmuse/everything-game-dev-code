@@ -121,8 +121,11 @@ export default class GameOverScene extends Phaser.Scene {
         if (this.submitted) return;
         const input = prompt('Enter your pirate name (max 12 chars):');
         if (input && input.trim().length > 0) {
-          this.playerName = input.trim().slice(0, 12).toUpperCase();
-          this.updateNameDisplay();
+          const sanitized = input.trim().replace(/[^a-zA-Z0-9 _\-]/g, '').slice(0, 12).toUpperCase();
+          if (sanitized.length > 0) {
+            this.playerName = sanitized;
+            this.updateNameDisplay();
+          }
         }
       });
     }

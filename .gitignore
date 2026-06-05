@@ -6,6 +6,11 @@ coverage/
 temp/
 .game-dev/
 
+# Environment files (may contain secrets)
+.env
+.env.*
+!.env.example
+
 # Personal configs (if any)
 personal/
 private/

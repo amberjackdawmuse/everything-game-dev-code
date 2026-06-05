@@ -11,7 +11,10 @@ function getWorkspaceRoot() {
 function readProfileState(filePath) {
   try {
     return JSON.parse(fs.readFileSync(filePath, "utf8"));
-  } catch {
+  } catch (error) {
+    if (error.code !== "ENOENT") {
+      process.stderr.write(`Warning: failed to read profile state from '${filePath}': ${error.message}\n`);
+    }
     return {};
   }
 }

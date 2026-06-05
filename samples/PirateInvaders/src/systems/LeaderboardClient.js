@@ -6,7 +6,8 @@ const LeaderboardClient = {
       const res = await fetch(`${BASE_URL}/scores`);
       if (!res.ok) return [];
       return await res.json();
-    } catch {
+    } catch (error) {
+      console.warn('Leaderboard fetch failed:', error);
       return [];
     }
   },
@@ -20,7 +21,8 @@ const LeaderboardClient = {
       });
       if (!res.ok) return null;
       return await res.json();
-    } catch {
+    } catch (error) {
+      console.warn('Leaderboard submit failed:', error);
       return null;
     }
   },

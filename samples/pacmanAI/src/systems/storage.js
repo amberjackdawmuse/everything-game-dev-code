@@ -4,6 +4,7 @@ export class Storage {
             const data = localStorage.getItem('pacmanai_highscores');
             return data ? JSON.parse(data) : [];
         } catch (e) {
+            console.warn('Failed to load high scores:', e);
             return [];
         }
     }
@@ -15,7 +16,7 @@ export class Storage {
         const top10 = scores.slice(0, 10);
         try {
             localStorage.setItem('pacmanai_highscores', JSON.stringify(top10));
-        } catch (e) { /* storage full */ }
+        } catch (e) { console.warn('Failed to save high scores:', e); }
         return top10;
     }
 

@@ -76,7 +76,7 @@ export class Input {
   _fireUnlock() {
     while (this.unlockListeners.length) {
       const fn = this.unlockListeners.shift();
-      try { fn(); } catch (e) { /* swallow */ }
+      try { fn(); } catch (e) { console.warn('Unlock listener error:', e); }
     }
   }
 

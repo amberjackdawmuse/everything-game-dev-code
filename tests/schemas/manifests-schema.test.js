@@ -1,11 +1,7 @@
 #!/usr/bin/env node
 const assert = require('assert');
-const fs = require('fs');
 const path = require('path');
-
-const repoRoot = path.resolve(__dirname, '..', '..');
-const schemaDir = path.join(repoRoot, 'schemas');
-const manifestDir = path.join(repoRoot, 'manifests');
+const { readRepoJson, repoExists, repoRoot } = require('../lib/helpers');
 
 const schemaFiles = [
   'hooks.schema.json',
@@ -25,45 +21,43 @@ const manifestFiles = [
 ];
 
 for (const file of schemaFiles) {
-  const full = path.join(schemaDir, file);
-  assert.ok(fs.existsSync(full), `Missing schema file '${file}'.`);
-  const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
+  assert.ok(repoExists(path.join('schemas', file)), `Missing schema file '${file}'.`);
+  const parsed = readRepoJson(path.join('schemas', file));
   assert.strictEqual(typeof parsed, 'object', `Schema '${file}' must parse to an object.`);
   assert.ok(parsed.$schema, `Schema '${file}' should declare a $schema.`);
   assert.ok(parsed.type, `Schema '${file}' should declare a top-level type.`);
 }
 
 for (const file of manifestFiles) {
-  const full = path.join(manifestDir, file);
-  assert.ok(fs.existsSync(full), `Missing manifest file '${file}'.`);
-  const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
+  assert.ok(repoExists(path.join('manifests', file)), `Missing manifest file '${file}'.`);
+  const parsed = readRepoJson(path.join('manifests', file));
   assert.strictEqual(typeof parsed, 'object', `Manifest '${file}' must parse to an object.`);
   assert.strictEqual(typeof parsed.version, 'number', `Manifest '${file}' must declare a numeric version.`);
 }
 
 const schemaBackedDocuments = [
   {
-    file: path.join(repoRoot, '.claude', 'package-manager.json'),
+    relPath: '.claude/package-manager.json',
     expectedSchema: '../schemas/package-manager.schema.json',
   },
   {
-    file: path.join(repoRoot, '.claude-plugin', 'plugin.json'),
+    relPath: '.claude-plugin/plugin.json',
     expectedSchema: '../schemas/plugin.schema.json',
   },
   {
-    file: path.join(repoRoot, 'mcp-configs', 'mcp-servers.json'),
+    relPath: 'mcp-configs/mcp-servers.json',
     expectedSchema: '../schemas/plugin.schema.json',
   },
 ];
 
-for (const { file, expectedSchema } of schemaBackedDocuments) {
-  assert.ok(fs.existsSync(file), `Missing schema-backed document '${path.relative(repoRoot, file)}'.`);
-  const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-  assert.strictEqual(typeof parsed, 'object', `${path.relative(repoRoot, file)} must parse to an object.`);
+for (const { relPath, expectedSchema } of schemaBackedDocuments) {
+  assert.ok(repoExists(relPath), `Missing schema-backed document '${relPath}'.`);
+  const parsed = readRepoJson(relPath);
+  assert.strictEqual(typeof parsed, 'object', `${relPath} must parse to an object.`);
   assert.strictEqual(
     parsed.$schema,
     expectedSchema,
-    `${path.relative(repoRoot, file)} should reference '${expectedSchema}'.`
+    `${relPath} should reference '${expectedSchema}'.`
   );
 }
 

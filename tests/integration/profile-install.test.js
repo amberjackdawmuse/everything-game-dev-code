@@ -1,20 +1,8 @@
 #!/usr/bin/env node
 const assert = require('assert');
-const fs = require('fs');
-const path = require('path');
+const { readManifests } = require('../lib/helpers');
 
-const repoRoot = path.resolve(__dirname, '..', '..');
-const componentsPath = path.join(repoRoot, 'manifests', 'install-components.json');
-const modulesPath = path.join(repoRoot, 'manifests', 'install-modules.json');
-const profilesPath = path.join(repoRoot, 'manifests', 'install-profiles.json');
-
-for (const p of [componentsPath, modulesPath, profilesPath]) {
-  assert.ok(fs.existsSync(p), `Required manifest missing: ${path.relative(repoRoot, p)}`);
-}
-
-const componentsDoc = JSON.parse(fs.readFileSync(componentsPath, 'utf8'));
-const modulesDoc = JSON.parse(fs.readFileSync(modulesPath, 'utf8'));
-const profilesDoc = JSON.parse(fs.readFileSync(profilesPath, 'utf8'));
+const { componentsDoc, modulesDoc, profilesDoc } = readManifests();
 
 const components = new Map((componentsDoc.components || []).map(c => [c.id, c]));
 const modules = modulesDoc.modules || {};

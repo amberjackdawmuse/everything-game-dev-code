@@ -1,13 +1,9 @@
 #!/usr/bin/env node
 const assert = require('assert');
-const fs = require('fs');
-const path = require('path');
+const { readRepoText, repoExists } = require('../lib/helpers');
 
-const repoRoot = path.resolve(__dirname, '..', '..');
-const scriptPath = path.join(repoRoot, 'scripts', 'setup-profile.js');
-
-assert.ok(fs.existsSync(scriptPath), 'scripts/setup-profile.js must exist.');
-const source = fs.readFileSync(scriptPath, 'utf8');
+assert.ok(repoExists('scripts/setup-profile.js'), 'scripts/setup-profile.js must exist.');
+const source = readRepoText('scripts/setup-profile.js');
 
 const expectedMarkers = [
   'profile-resolution',

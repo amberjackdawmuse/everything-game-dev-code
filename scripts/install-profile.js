@@ -3,40 +3,13 @@ const fs = require("fs");
 const path = require("path");
 const { ensureDir, writeJson } = require("./lib/utils");
 const { getWorkspaceRoot } = require("./lib/profile-resolution");
+const { readJson, repoRoot } = require("./lib/validation");
+const { walk } = require("./lib/structure-artifacts");
 
-const repoRoot = path.resolve(__dirname, "..");
 const requestedProfile = String(process.argv[2] || "").trim().toLowerCase();
-
-function readJson(relPath) {
-  return JSON.parse(fs.readFileSync(path.join(repoRoot, relPath), "utf8"));
-}
 
 function normalizePath(relPath) {
   return relPath.replace(/\\/g, "/");
-}
-
-function walkFiles(currentDir, relDir = "") {
-  const entries = fs
-    .readdirSync(currentDir, { withFileTypes: true })
-    .filter((entry) => ![".git", ".game-dev", "node_modules", "temp"].includes(entry.name))
-    .sort((a, b) => {
-      if (a.isDirectory() !== b.isDirectory()) {
-        return a.isDirectory() ? -1 : 1;
-      }
-      return a.name.localeCompare(b.name);
-    });
-
-  const files = [];
-  for (const entry of entries) {
-    const relPath = relDir ? `${relDir}/${entry.name}` : entry.name;
-    const fullPath = path.join(currentDir, entry.name);
-    if (entry.isDirectory()) {
-      files.push(...walkFiles(fullPath, relPath));
-      continue;
-    }
-    files.push(normalizePath(relPath));
-  }
-  return files;
 }
 
 function globToRegExp(globPattern) {
@@ -106,7 +79,7 @@ if (!profile) {
 
 const components = new Map((componentsDoc.components || []).map((entry) => [entry.id, entry]));
 const modules = modulesDoc.modules || {};
-const repoFiles = walkFiles(repoRoot);
+const repoFiles = walk(repoRoot);
 
 const resolvedComponents = [];
 const resolvedModules = [];

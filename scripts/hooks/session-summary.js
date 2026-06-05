@@ -1,12 +1,10 @@
 #!/usr/bin/env node
 const path = require("path");
-const { appendText, flattenEventText, readEvent, result } = require("../lib/utils");
+const { appendText, result } = require("../lib/utils");
 const { getActiveProfile } = require("../lib/profile-resolution");
+const { runHook } = require("../lib/hook-runner");
 
-(async function main() {
-  const event = await readEvent();
-  const source = flattenEventText(event);
-  const workspace = process.env.WORKSPACE_ROOT || process.cwd();
+runHook("Session summary", ["session", "summary", "memory"], ({ source, workspace }) => {
   const logFile = path.join(workspace, ".game-dev", "session-summary.md");
   const profile = getActiveProfile();
 
@@ -27,15 +25,6 @@ const { getActiveProfile } = require("../lib/profile-resolution");
     message: "Wrote a session summary entry with profile and summary seed.",
     severity: "info",
     tags: ["session", "summary", "memory"],
-    data: { active_profile: profile }
-  });
-})().catch((error) => {
-  result({
-    ok: false,
-    status: "error",
-    title: "Session summary",
-    message: error && error.message ? error.message : "Unexpected hook failure.",
-    severity: "error",
-    tags: ["session", "summary", "memory"]
+    data: { active_profile: profile },
   });
 });

@@ -1,23 +1,11 @@
 #!/usr/bin/env node
 const assert = require('assert');
-const fs = require('fs');
-const path = require('path');
+const { readManifests } = require('./helpers');
 
-const repoRoot = path.resolve(__dirname, '..', '..');
-const modulesPath = path.join(repoRoot, 'manifests', 'install-modules.json');
-const profilesPath = path.join(repoRoot, 'manifests', 'install-profiles.json');
-const componentsPath = path.join(repoRoot, 'manifests', 'install-components.json');
+const { componentsDoc, modulesDoc, profilesDoc } = readManifests();
 
-for (const p of [modulesPath, profilesPath, componentsPath]) {
-  assert.ok(fs.existsSync(p), `Required manifest missing: ${path.relative(repoRoot, p)}`);
-}
-
-const modulesDoc = JSON.parse(fs.readFileSync(modulesPath, 'utf8'));
-const profilesDoc = JSON.parse(fs.readFileSync(profilesPath, 'utf8'));
-const componentsDoc = JSON.parse(fs.readFileSync(componentsPath, 'utf8'));
-
-const modules = modulesDoc.modules || {};
 const components = new Map((componentsDoc.components || []).map(c => [c.id, c]));
+const modules = modulesDoc.modules || {};
 
 const engineModulePrefixes = {
   'engine:unity': ['rules/unity/', 'skills/unity/', 'agents/unity-', 'commands/unity-'],

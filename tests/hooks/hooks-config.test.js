@@ -1,13 +1,8 @@
 #!/usr/bin/env node
 const assert = require('assert');
-const fs = require('fs');
-const path = require('path');
+const { readRepoJson } = require('../lib/helpers');
 
-const repoRoot = path.resolve(__dirname, '..', '..');
-const hooksPath = path.join(repoRoot, 'hooks', 'hooks.json');
-
-assert.ok(fs.existsSync(hooksPath), 'hooks/hooks.json must exist.');
-const config = JSON.parse(fs.readFileSync(hooksPath, 'utf8'));
+const config = readRepoJson('hooks/hooks.json');
 
 assert.ok(config && typeof config === 'object', 'hooks config must be an object.');
 assert.ok(config.hooks && typeof config.hooks === 'object', 'hooks config must contain a hooks object.');

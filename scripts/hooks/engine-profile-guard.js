@@ -1,10 +1,9 @@
 #!/usr/bin/env node
-const { flattenEventText, readEvent, result } = require("../lib/utils");
+const { result } = require("../lib/utils");
 const { detectProfileFromPaths, getActiveProfile, isValidProfile } = require("../lib/profile-resolution");
+const { runHook } = require("../lib/hook-runner");
 
-(async function main() {
-  const event = await readEvent();
-  const source = flattenEventText(event);
+runHook("Engine profile guard", ["profile", "engine-isolation", "workflow"], ({ source }) => {
   const active = getActiveProfile();
   const detected = detectProfileFromPaths(source);
   const needsProfile = Boolean(detected);
@@ -33,16 +32,7 @@ const { detectProfileFromPaths, getActiveProfile, isValidProfile } = require("..
     data: {
       active_profile: active,
       detected_profile: detected,
-      needs_profile: needsProfile
-    }
-  });
-})().catch((error) => {
-  result({
-    ok: false,
-    status: "error",
-    title: "Engine profile guard",
-    message: error && error.message ? error.message : "Unexpected hook failure.",
-    severity: "error",
-    tags: ["profile", "engine-isolation", "workflow"]
+      needs_profile: needsProfile,
+    },
   });
 });

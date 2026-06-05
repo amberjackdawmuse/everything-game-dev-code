@@ -66,8 +66,7 @@ everything-game-dev-code
 │   │   └── README.md
 │   ├── identity.json
 │   ├── package-manager.json
-│   ├── README.md
-│   └── settings.local.json
+│   └── README.md
 ├── .claude-plugin
 │   ├── marketplace.json
 │   └── plugin.json
@@ -235,18 +234,14 @@ everything-game-dev-code
 │   │   └── README.md
 │   ├── tools
 │   │   └── README.md
-│   ├── .gitignore
 │   ├── index.ts
 │   ├── MIGRATION.md
 │   ├── opencode.json
 │   ├── opencode.json.tui-migration.bak
-│   ├── package-lock.json
 │   ├── package.json
 │   ├── README.md
 │   ├── tsconfig.json
 │   └── tui.json
-├── .vscode
-│   └── settings.json
 ├── agents
 │   ├── 2d-artist.md
 │   ├── accessibility-reviewer.md
@@ -426,13 +421,6 @@ everything-game-dev-code
 │   └── mcp-servers.json
 ├── plugins
 │   └── README.md
-├── private
-│   ├── plan
-│   │   └── fix-audit-errors.md
-│   ├── audit-report.md
-│   ├── codex-adapter-audit-2026-04-20.md
-│   ├── how-to-evolve-this-repository.md
-│   └── template-development-analysis-2026-03-28.md
 ├── rules
 │   ├── common
 │   │   ├── accessibility.md
@@ -535,11 +523,167 @@ everything-game-dev-code
 │   │   └── version-control.md
 │   └── README.md
 ├── samples
+│   ├── LosRenacidos_Claude
+│   │   ├── src
+│   │   │   ├── data
+│   │   │   │   ├── enemies.js
+│   │   │   │   ├── npcs.js
+│   │   │   │   └── rooms.js
+│   │   │   ├── entities
+│   │   │   │   ├── enemy.js
+│   │   │   │   ├── npc.js
+│   │   │   │   └── player.js
+│   │   │   ├── states
+│   │   │   │   ├── archive-state.js
+│   │   │   │   ├── combat-state.js
+│   │   │   │   ├── dialog-state.js
+│   │   │   │   ├── gameover-state.js
+│   │   │   │   ├── hub-state.js
+│   │   │   │   ├── menu-state.js
+│   │   │   │   ├── run-state.js
+│   │   │   │   ├── state-machine.js
+│   │   │   │   └── victory-state.js
+│   │   │   ├── systems
+│   │   │   │   ├── audio.js
+│   │   │   │   ├── input.js
+│   │   │   │   ├── notifications.js
+│   │   │   │   ├── particles.js
+│   │   │   │   ├── renderer.js
+│   │   │   │   └── storage.js
+│   │   │   ├── world
+│   │   │   │   ├── map-gen.js
+│   │   │   │   └── room.js
+│   │   │   ├── constants.js
+│   │   │   └── main.js
+│   │   ├── .gitignore
+│   │   ├── GDD.md
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── TDD.md
+│   ├── LosRenacidos_Codex
+│   │   ├── assets
+│   │   │   └── images
+│   │   │       ├── alpha-boar.png
+│   │   │       ├── archive-map.png
+│   │   │       ├── arena-frontier.png
+│   │   │       ├── erik.png
+│   │   │       ├── goblin.png
+│   │   │       └── title-hub.png
+│   │   ├── src
+│   │   │   ├── main.js
+│   │   │   └── styles.css
+│   │   ├── .gitignore
+│   │   ├── GDD.md
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── TDD.md
+│   ├── LosRenacidos_OpenCode
+│   │   ├── src
+│   │   │   ├── audio
+│   │   │   │   └── AudioManager.js
+│   │   │   ├── entities
+│   │   │   │   ├── Enemy.js
+│   │   │   │   ├── NPC.js
+│   │   │   │   ├── Player.js
+│   │   │   │   └── Projectile.js
+│   │   │   ├── scenes
+│   │   │   │   ├── CombatScene.js
+│   │   │   │   ├── EventScene.js
+│   │   │   │   ├── GameOverScene.js
+│   │   │   │   ├── HubScene.js
+│   │   │   │   ├── MainMenuScene.js
+│   │   │   │   ├── MapScene.js
+│   │   │   │   ├── PauseScene.js
+│   │   │   │   └── SettingsScene.js
+│   │   │   ├── systems
+│   │   │   │   ├── CombatSystem.js
+│   │   │   │   ├── CorruptionSystem.js
+│   │   │   │   ├── DialogueSystem.js
+│   │   │   │   ├── InventorySystem.js
+│   │   │   │   ├── MissionSystem.js
+│   │   │   │   ├── ProceduralGen.js
+│   │   │   │   ├── ProgressionSystem.js
+│   │   │   │   └── StatsSystem.js
+│   │   │   ├── ui
+│   │   │   │   ├── DialogueUI.js
+│   │   │   │   └── HUD.js
+│   │   │   ├── utils
+│   │   │   │   ├── Constants.js
+│   │   │   │   └── SaveManager.js
+│   │   │   ├── Game.js
+│   │   │   ├── Input.js
+│   │   │   ├── main.js
+│   │   │   ├── Renderer.js
+│   │   │   └── SceneManager.js
+│   │   ├── .gitignore
+│   │   ├── GDD.md
+│   │   ├── gdd_los_renacidos_roguelike_v_01.md
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   └── TDD.md
+│   ├── pacmanAI
+│   │   ├── src
+│   │   │   ├── entities
+│   │   │   │   ├── ghost.js
+│   │   │   │   ├── maze.js
+│   │   │   │   └── player.js
+│   │   │   ├── states
+│   │   │   │   ├── gameover-state.js
+│   │   │   │   ├── menu-state.js
+│   │   │   │   ├── pause-state.js
+│   │   │   │   ├── play-state.js
+│   │   │   │   └── state-machine.js
+│   │   │   ├── systems
+│   │   │   │   ├── audio.js
+│   │   │   │   ├── input.js
+│   │   │   │   ├── renderer.js
+│   │   │   │   └── storage.js
+│   │   │   ├── constants.js
+│   │   │   └── main.js
+│   │   ├── .gitignore
+│   │   ├── GDD.md
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── TDD.md
+│   ├── pacmanAI_Claude
+│   │   ├── src
+│   │   │   ├── entities
+│   │   │   │   ├── ghost.js
+│   │   │   │   ├── maze.js
+│   │   │   │   └── player.js
+│   │   │   ├── states
+│   │   │   │   ├── gameover-state.js
+│   │   │   │   ├── menu-state.js
+│   │   │   │   ├── pause-state.js
+│   │   │   │   ├── play-state.js
+│   │   │   │   └── state-machine.js
+│   │   │   ├── systems
+│   │   │   │   ├── audio.js
+│   │   │   │   ├── input.js
+│   │   │   │   ├── renderer.js
+│   │   │   │   └── storage.js
+│   │   │   ├── constants.js
+│   │   │   └── main.js
+│   │   ├── .gitignore
+│   │   ├── GDD.md
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── TDD.md
+│   ├── pacmanAI_Codex
+│   │   ├── src
+│   │   │   ├── main.js
+│   │   │   └── styles.css
+│   │   ├── .gitignore
+│   │   ├── GDD.md
+│   │   ├── index.html
+│   │   ├── package.json
+│   │   ├── README.md
+│   │   └── TDD.md
 │   ├── PirateInvaders
-│   │   ├── dist
-│   │   │   ├── assets
-│   │   │   │   └── index-DT9L-HqE.js
-│   │   │   └── index.html
 │   │   ├── src
 │   │   │   ├── entities
 │   │   │   │   ├── Bullet.js
@@ -569,30 +713,8 @@ everything-game-dev-code
 │   │   ├── package-lock.json
 │   │   ├── package.json
 │   │   ├── TDD.md
-│   │   ├── vite.config.js
-│   │   ├── vite.pid
-│   │   ├── vite.stderr.log
-│   │   └── vite.stdout.log
+│   │   └── vite.config.js
 │   ├── PirateInvadersImagesGen
-│   │   ├── dist
-│   │   │   ├── assets
-│   │   │   │   ├── images
-│   │   │   │   │   ├── battle-background.png
-│   │   │   │   │   ├── brigantine.png
-│   │   │   │   │   ├── button-hover.png
-│   │   │   │   │   ├── button.png
-│   │   │   │   │   ├── enemy-bullet.png
-│   │   │   │   │   ├── galleon.png
-│   │   │   │   │   ├── life-icon.png
-│   │   │   │   │   ├── menu-background.png
-│   │   │   │   │   ├── player-bullet.png
-│   │   │   │   │   ├── player.png
-│   │   │   │   │   ├── powerup.png
-│   │   │   │   │   ├── sloop.png
-│   │   │   │   │   ├── ui-bar-fill.png
-│   │   │   │   │   └── ui-bar-frame.png
-│   │   │   │   └── index-Cu7fnhR5.js
-│   │   │   └── index.html
 │   │   ├── public
 │   │   │   └── assets
 │   │   │       └── images
@@ -644,9 +766,7 @@ everything-game-dev-code
 │   │   ├── package.json
 │   │   ├── README.md
 │   │   ├── TDD.md
-│   │   ├── vite.config.js
-│   │   ├── vite.stderr.log
-│   │   └── vite.stdout.log
+│   │   └── vite.config.js
 │   ├── Tetris2DMutation
 │   │   ├── src
 │   │   │   ├── states
@@ -698,6 +818,7 @@ everything-game-dev-code
 │   │   ├── scene-integrity-check.js
 │   │   └── session-summary.js
 │   ├── lib
+│   │   ├── hook-runner.js
 │   │   ├── profile-resolution.js
 │   │   ├── structure-artifacts.js
 │   │   ├── utils.js
@@ -915,7 +1036,8 @@ everything-game-dev-code
 │   │   ├── install-profile-script.test.js
 │   │   └── profile-install.test.js
 │   ├── lib
-│   │   └── engine-isolation.test.js
+│   │   ├── engine-isolation.test.js
+│   │   └── helpers.js
 │   ├── schemas
 │   │   └── manifests-schema.test.js
 │   ├── scripts
@@ -927,9 +1049,7 @@ everything-game-dev-code
 ├── .markdownlint.json
 ├── .prettierrc
 ├── AGENTS.md
-├── AGENTS.override.md
 ├── CHANGELOG.md
-├── CLAUDE.local.md
 ├── CLAUDE.md
 ├── CONTRIBUTING.md
 ├── install.ps1

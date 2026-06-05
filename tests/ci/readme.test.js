@@ -1,13 +1,9 @@
 #!/usr/bin/env node
 const assert = require('assert');
-const fs = require('fs');
-const path = require('path');
+const { readRepoText, repoExists } = require('../lib/helpers');
 
-const repoRoot = path.resolve(__dirname, '..', '..');
-const readmePath = path.join(repoRoot, 'README.md');
-
-assert.ok(fs.existsSync(readmePath), 'README.md must exist at repository root.');
-const readme = fs.readFileSync(readmePath, 'utf8');
+assert.ok(repoExists('README.md'), 'README.md must exist at repository root.');
+const readme = readRepoText('README.md');
 
 const expectedSections = [
   '# Everything Game Dev Code',
